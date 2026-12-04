@@ -1,0 +1,140 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<style>
+    .attendance-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        margin-top: 20px;
+    }
+
+    .page-title {
+        color: #172554;
+        font-weight: bold;
+    }
+
+    .form-label {
+        color: #172554;
+        font-weight: 600;
+    }
+
+    .form-control {
+        padding: 11px;
+        border-radius: 8px;
+    }
+
+    .btn-save {
+        background: #172554;
+        color: white;
+        padding: 11px 25px;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .btn-save:hover {
+        background: #2563eb;
+        color: white;
+    }
+</style>
+
+<h2 class="page-title">Mark Attendance</h2>
+
+<p class="text-muted">
+    Select student and record daily attendance
+</p>
+
+<div class="attendance-card">
+
+    <form action="/save_attendance" method="POST">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Student
+            </label>
+
+            <select
+                name="student_id"
+                class="form-control"
+                required
+            >
+
+                <option value="">
+                    Select Student
+                </option>
+
+                {% for student in students %}
+
+                <option value="{{ student.student_id }}">
+                    {{ student.first_name }} {{ student.last_name }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Attendance Status
+            </label>
+
+            <select
+                name="attendance_status"
+                class="form-control"
+                required
+            >
+
+                <option value="Present">
+                    Present
+                </option>
+
+                <option value="Absent">
+                    Absent
+                </option>
+
+                <option value="Leave">
+                    Leave
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Remarks
+            </label>
+
+            <textarea
+                name="remarks"
+                class="form-control"
+                rows="3"
+                placeholder="Enter remarks (optional)"
+            ></textarea>
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-save mt-2"
+        >
+            Save Attendance
+        </button>
+
+        <a href="/attendance_report"
+           class="btn btn-secondary mt-2 ms-2">
+            View Report
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

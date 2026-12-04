@@ -1,0 +1,192 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<style>
+    .assign-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        margin-top: 20px;
+    }
+
+    .page-title {
+        color: #172554;
+        font-weight: bold;
+    }
+
+    .form-label {
+        color: #172554;
+        font-weight: 600;
+    }
+
+    .form-control {
+        padding: 11px;
+        border-radius: 8px;
+    }
+
+    .btn-assign {
+        background: #172554;
+        color: white;
+        padding: 11px 25px;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .btn-assign:hover {
+        background: #2563eb;
+        color: white;
+    }
+</style>
+
+<h2 class="page-title">Assign Task</h2>
+
+<p class="text-muted">
+    Assign tasks and update student submission details
+</p>
+
+<div class="assign-card">
+
+    <form method="POST" action="/assign_task">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Student
+                </label>
+
+                <select
+                    name="student_id"
+                    class="form-control"
+                    required
+                >
+
+                    <option value="">
+                        Select Student
+                    </option>
+
+                    {% for student in students %}
+
+                    <option value="{{ student.student_id }}">
+                        {{ student.first_name }} {{ student.last_name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Task
+                </label>
+
+                <select
+                    name="task_id"
+                    class="form-control"
+                    required
+                >
+
+                    <option value="">
+                        Select Task
+                    </option>
+
+                    {% for task in tasks %}
+
+                    <option value="{{ task.task_id }}">
+                        {{ task.task_name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Submission Status
+                </label>
+
+                <select
+                    name="submission_status"
+                    class="form-control"
+                    required
+                >
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Submitted">
+                        Submitted
+                    </option>
+
+                    <option value="Late">
+                        Late
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Marks Obtained
+                </label>
+
+                <input
+                    type="number"
+                    name="obtained_marks"
+                    class="form-control"
+                    min="0"
+                    placeholder="Enter marks"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Remarks
+            </label>
+
+            <textarea
+                name="remarks"
+                class="form-control"
+                rows="3"
+                placeholder="Enter remarks"
+            ></textarea>
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-assign mt-3"
+        >
+            Assign Task
+        </button>
+
+        <a href="/student_tasks" class="btn btn-secondary mt-3 ms-2">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

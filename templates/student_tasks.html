@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Student Task Management</h2>
+
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            Student Task Details
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Task ID</th>
+                            <th>Student Name</th>
+                            <th>Task Name</th>
+                            <th>Maximum Marks</th>
+                            <th>Obtained Marks</th>
+                            <th>Submission Date</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for task in student_tasks %}
+
+                        <tr>
+                            <td>{{ task.student_task_id }}</td>
+                            <td>{{ task.student_name }}</td>
+                            <td>{{ task.task_name }}</td>
+                            <td>{{ task.maximum_marks }}</td>
+                            <td>{{ task.obtained_marks }}</td>
+                            <td>{{ task.submission_date }}</td>
+                            <td>{{ task.submission_status }}</td>
+                            <td>{{ task.remarks }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                No Student Task Found
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <a href="{{ url_for('home') }}" class="btn btn-dark">
+                Back to Dashboard
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

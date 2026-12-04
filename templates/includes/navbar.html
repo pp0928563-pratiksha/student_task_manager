@@ -1,0 +1,45 @@
+<nav class="navbar navbar-dark shadow"
+     style="background-color:#000000;">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold text-white"
+           href="{{ url_for('home') }}">
+            Student Task Manager
+        </a>
+
+        <div class="w-100 d-flex flex-wrap">
+
+            <a class="nav-link text-white px-3" href="{{ url_for('home') }}">Dashboard</a>
+            <a class="nav-link text-white px-3" href="{{ url_for('students') }}">Students</a>
+            <a class="nav-link text-white px-3" href="{{ url_for('add_student') }}">Add Student</a>
+            <a class="nav-link text-white px-3" href="{{ url_for('attendance') }}">Attendance</a>
+            <a class="nav-link text-white px-3" href="{{ url_for('attendance_report') }}">Attendance Report</a>
+            <a class="nav-link text-white px-3" href="{{ url_for('attendance_summary') }}">Attendance Summary</a>
+            <a class="nav-link text-white px-3" href="{{ url_for('tasks') }}">Tasks</a>
+            <a class="nav-link text-white px-3" href="{{ url_for('add_task') }}">Add Task</a>
+            <a class="nav-link text-white px-3" href="{{ url_for('assign_task') }}">Assign Task</a>
+            <a class="nav-link text-white px-3" href="{{ url_for('student_tasks') }}">Student Tasks</a>
+            <a class="nav-link text-white px-3" href="{{ url_for('performance_report') }}">Performance Report</a>
+            <a class="nav-link text-warning fw-bold px-3" href="{{ url_for('logout') }}">Logout</a>
+
+        </div>
+
+    </div>
+</nav>
+
+<style>
+    .navbar {
+        background-color: #000000 !important;
+        min-height: 60px;
+    }
+
+    .navbar .nav-link {
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .navbar .nav-link:hover {
+        color: #ffc107 !important;
+    }
+</style>

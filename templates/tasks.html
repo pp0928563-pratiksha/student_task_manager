@@ -1,0 +1,95 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow border-0">
+
+        <div class="card-header text-white d-flex justify-content-between align-items-center"
+             style="background:#0f2250;">
+
+            <h4 class="mb-0">Task List</h4>
+
+            <a href="{{ url_for('add_task') }}"
+               class="btn btn-light btn-sm">
+                + Add Task
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table id="tasks_table"
+                       class="table table-bordered table-striped table-hover">
+
+                    <thead style="background:#0f2250; color:white;">
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Task Name</th>
+                            <th>Description</th>
+                            <th>Due Date</th>
+                            <th>Maximum Marks</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for task in tasks %}
+
+                        <tr>
+
+                            <td>{{ task.task_id }}</td>
+
+                            <td>{{ task.task_name }}</td>
+
+                            <td>{{ task.task_description or '-' }}</td>
+
+                            <td>{{ task.due_date or '-' }}</td>
+
+                            <td>{{ task.maximum_marks }}</td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                No tasks found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+$(document).ready(function () {
+
+    $('#tasks_table').DataTable({
+        "order": [[0, "desc"]],
+        "pageLength": 10
+    });
+
+});
+</script>
+
+{% endblock %}
